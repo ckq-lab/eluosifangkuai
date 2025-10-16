@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>俄罗斯方块 - Tetris Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1 class="game-title">俄罗斯方块</h1>
+            <div class="score-board">
+                <div class="score-item">
+                    <span class="label">分数</span>
+                    <span class="value" id="score">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="label">等级</span>
+                    <span class="value" id="level">1</span>
+                </div>
+                <div class="score-item">
+                    <span class="label">行数</span>
+                    <span class="value" id="lines">0</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-main">
+            <div class="game-board-container">
+                <canvas id="gameBoard" width="300" height="600"></canvas>
+                <div class="game-overlay" id="gameOverlay">
+                    <div class="overlay-content">
+                        <h2 id="overlayTitle">游戏开始</h2>
+                        <p id="overlayMessage">按空格键开始游戏</p>
+                        <button id="startButton" class="game-button">开始游戏</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="game-sidebar">
+                <div class="next-piece-container">
+                    <h3>下一个</h3>
+                    <canvas id="nextPiece" width="120" height="120"></canvas>
+                </div>
+                
+                <div class="controls-container">
+                    <h3>操作说明</h3>
+                    <div class="control-item">
+                        <span class="key">←→</span>
+                        <span class="action">移动</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">↓</span>
+                        <span class="action">加速下降</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">↑</span>
+                        <span class="action">旋转</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">空格</span>
+                        <span class="action">暂停/开始</span>
+                    </div>
+                </div>
+                
+                <div class="game-buttons">
+                    <button id="pauseButton" class="game-button">暂停</button>
+                    <button id="restartButton" class="game-button">重新开始</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="particles" id="particles"></div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
